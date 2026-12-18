@@ -1,29 +1,33 @@
-Secure Web Application Deployment (AWS)
+# Secure Web Application Deployment on AWS
 
- 📌 Overview
-Designed and deployed a secure, production-ready web application on AWS using EC2, Application Load Balancer (ALB), Route 53, and AWS Certificate Manager (ACM).
+Production-style web deployment on AWS with HTTPS, DNS, and load balancing — live at blazingteck.online.
 
-🏗️ Architecture
-User → Route 53 → Application Load Balancer → EC2 Instance → VPC
+**Skills demonstrated:** Amazon EC2 · Application Load Balancer · Route 53 · AWS Certificate Manager (ACM) · Amazon VPC · Target-group health checks · TLS/SSL
 
- ⚙️ Key Implementation
+## Architecture
 
-- Built custom VPC and deployed EC2 web server  
-- Configured Application Load Balancer to distribute traffic  
-- Implemented HTTPS using ACM SSL certificate  
-- Set up Route 53 DNS to route domain traffic  
-- Configured target group health checks for availability  
+```
+User → Route 53 (DNS) → Application Load Balancer (HTTPS) → EC2 web server in a custom VPC
+```
 
-🔐 Security Features
+## What I built
 
-- HTTPS enabled using SSL/TLS certificate (ACM)  
-- Secure traffic routing through ALB  
-- Health checks to prevent routing to unhealthy instances  
+- Custom VPC with an EC2 web server
+- Application Load Balancer distributing traffic to the web tier
+- HTTPS end to end using an ACM-issued SSL/TLS certificate
+- Route 53 DNS routing the domain to the load balancer
+- Target-group health checks so traffic only reaches healthy instances
 
-🚀 Outcome
+## Security
 
-Successfully deployed blazingteck.online with secure HTTPS access and a load-balanced architecture.
+- TLS encryption via ACM certificate
+- Traffic enters through the load balancer, not directly to the instance
+- Health checks prevent routing to unhealthy targets
 
- 📸 Screenshots
+## Outcome
 
-*(Screenshots will be added here)*
+A secure, load-balanced website served over HTTPS on a custom domain — the standard entry pattern for production workloads on AWS.
+
+---
+
+*Built by [Michael Onyekachukwu](https://github.com/Blazingteck) — Cloud Engineer (AWS) & Technical Support Specialist.*
